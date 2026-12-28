@@ -1387,7 +1387,7 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
     const time = now.toLocaleTimeString("en-GB", { ...tz, hour: "2-digit", minute: "2-digit" });
     const day = now.toLocaleDateString("en-GB", { ...tz, weekday: "long" }), h = +time.slice(0, 2);
     const weekend = day === "Saturday" || day === "Sunday";
-    const doing = h < 7 ? "asleep, like any sensible person"
+    const doing = h < 7 ? "asleep"
       : weekend ? "either getting ahead on next week's reading, on the mat at the BJJ gym, or one episode deeper into a TV show than I planned"
       : h < 9 ? "biking across town" : h < 17 ? "at CBS or building something" : h < 20 ? "on the mat at the BJJ gym" : "one episode deeper into a TV show than I planned";
     clock.innerHTML = `It's <b>${day} ${time}</b> in Copenhagen, so I'm probably ${doing}. Email me anyway.`;
