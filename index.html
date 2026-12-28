@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pelle Pico</title>
-<meta name="description" content="Pelle Pico: data science student in Copenhagen, into AI, programming and new technology.">
+<title>Pelle Pico | Data, automation and AI</title>
+<meta name="description" content="Pelle Pico builds dashboards, automations and machine learning tools. Data science student at CBS in Copenhagen, looking for AI, data and forward deployed engineering roles.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pelle Pico">
-<meta property="og:description" content="Data science student at CBS. Open to student positions in tech, IT, AI and data.">
+<meta property="og:description" content="I build dashboards, automations and machine learning tools. Data science student at CBS in Copenhagen.">
+<meta property="og:url" content="https://www.pelle-pico.online/">
+<meta property="og:image" content="https://www.pelle-pico.online/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pelle Pico, with a portrait drawn in dots">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.pelle-pico.online/">
 <meta name="theme-color" content="#F6F7F9">
 <link rel="icon" id="fav-svg" href="favicon-day.svg?v=3" type="image/svg+xml">
 <link rel="icon" id="fav-png" href="favicon-day-32.png?v=3" sizes="32x32" type="image/png">
@@ -30,7 +37,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 /* ================= Tokens ================= */
@@ -40,25 +47,26 @@
   --chip:#ECEEF2; --chip-hover:#E0E3E9; --land:#E7E9EE; --miss:#B7BCC6;
   --btn:#0E1116; --btn-hover:#262B35; --btn-fg:#FFFFFF;
   --dot:#0E1116;
-  --display:"Geist",system-ui,sans-serif; --display-weight:700; --display-track:-.055em; --display-case:none;
-  --shadow:0 1px 2px rgba(14,17,22,.04),0 12px 32px -12px rgba(31,75,255,.18);
+  --accent-hover:#1A3FD9; --hit:#0E1116;
+  --ui:"Schibsted Grotesk",system-ui,sans-serif; --read:"Source Serif 4",Georgia,serif; --display:var(--ui); --display-weight:600; --display-track:-.03em; --display-case:none;
+  --shadow:none;
   --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:120px;
-  --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.56,.64,1);
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.65 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color .4s,color .4s}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--read);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .wrap{max-width:1120px;margin:0 auto;padding:0 var(--s3);position:relative}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 h1,h2{font-family:var(--display);font-weight:var(--display-weight);letter-spacing:var(--display-track);text-transform:var(--display-case)}
 h2{font-size:clamp(30px,4vw,44px);line-height:1.05}
-.sub{color:var(--muted);max-width:56ch;margin-top:var(--s1)}
+.sub{color:var(--muted);max-width:84ch;margin-top:var(--s1)}
 
 /* ---------- nav ---------- */
 nav{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) 0;gap:var(--s2);flex-wrap:wrap}
-nav .name{font-weight:600;letter-spacing:-.02em;text-decoration:none}
+nav .name{font-weight:500;letter-spacing:-.01em;text-decoration:none}
 .navr{display:flex;align-items:center;gap:var(--s3)}
 nav ul{display:flex;gap:var(--s3);list-style:none;font-size:14px}
 nav ul a{text-decoration:none;color:var(--muted);transition:color .2s}
@@ -67,78 +75,72 @@ nav ul a:hover{color:var(--ink)}
 @media (max-width:860px){nav ul{display:none}}
 
 /* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:1fr 250px;gap:var(--s5);align-items:end;padding:var(--s5) 0 var(--s5)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5);align-items:center;padding:var(--s5) 0}
 .hero>*{min-width:0}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 12px 4px 10px}
-.status i{width:8px;height:8px;border-radius:50%;background:#1DB954;box-shadow:0 0 0 3px rgba(29,185,84,.18)}
-h1{font-size:clamp(64px,10vw,136px);line-height:.88;margin:var(--s3) 0 var(--s4)}
-.lede{font-size:21px;line-height:1.5;max-width:36ch;letter-spacing:-.012em}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+h1{font-size:clamp(56px,8vw,112px);line-height:.92;margin:var(--s2) 0 var(--s4)}
+.lede{font-size:20px;line-height:1.5;max-width:46ch;letter-spacing:-.01em}
 .lede span{color:var(--muted)}
 .ctas{display:flex;gap:var(--s1);margin-top:var(--s4);flex-wrap:wrap}
 .btn{
-  display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;
-  background:var(--btn);color:var(--btn-fg);border:1px solid var(--btn);
-  transition:transform .25s var(--spring),background-color .2s;
+  display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:6px;text-decoration:none;font-weight:500;font-size:15px;
+  background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);
+  transition:transform .16s var(--ease),background-color .16s var(--ease),border-color .16s var(--ease);
 }
-.btn:hover{transform:translateY(-2px);background:var(--btn-hover)}
-.btn:active{transform:translateY(0) scale(.98)}
+.btn:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn:active{transform:scale(.98)}
 .btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
-.btn.ghost:hover{border-color:var(--muted)}
+.btn.ghost:hover{background:var(--surface);border-color:var(--muted)}
 
-.portrait{align-self:center;position:relative}
+.portrait{align-self:center;justify-self:end;width:260px;position:relative}
 
 /* recommendation */
-.quote{margin-top:var(--s4);max-width:560px;padding-left:var(--s3);border-left:2px solid var(--accent)}
+.quote{margin-top:var(--s4);max-width:560px;padding-left:var(--s3);border-left:2px solid var(--line)}
 .quote blockquote{font-size:18px;line-height:1.5;letter-spacing:-.01em}
 .quote figcaption{margin-top:var(--s1);font-size:13px;color:var(--muted)}
-.quote details{margin-top:6px}
+.quote details{margin-top:8px}
 .quote summary{cursor:pointer;font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:3px;width:max-content;list-style:none}
 .quote summary::-webkit-details-marker{display:none}
-.quote summary:hover{color:var(--accent)}
+.quote summary:hover{color:var(--muted)}
 .quote details[open] summary{margin-bottom:var(--s2)}
 .quote details p{font-size:15px;color:var(--muted);margin-bottom:var(--s2);max-width:62ch}
-.recbody{overflow:hidden}
-/* transitions.dev "card-resize" recipe */
-:root{--resize-dur:300ms;--resize-ease:cubic-bezier(0.22,1,0.36,1)}
-.t-resize{transition:width var(--resize-dur) var(--resize-ease),height var(--resize-dur) var(--resize-ease);will-change:width,height}
-@media (prefers-reduced-motion:reduce){.t-resize{transition:none!important}}
 #dots{width:100%;aspect-ratio:570/720;display:block;touch-action:pan-y}
-.portrait figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
+.portrait figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
 
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;gap:var(--s3);padding-top:var(--s3)}
-  .portrait{width:180px;order:-1}
+  .portrait{width:150px;justify-self:start}
 }
 
 /* ---------- sections ---------- */
 section{padding:var(--s6) 0 0;position:relative}
-.head{display:grid;grid-template-columns:280px 1fr;gap:var(--s5);margin-bottom:var(--s4);align-items:end}
+.head{margin-bottom:var(--s4)}
 
 /* gantt */
-.gantt{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:var(--s3);position:relative;box-shadow:var(--shadow);margin-bottom:var(--s4)}
+.gantt{padding:0 0 var(--s3);position:relative;margin-bottom:var(--s3)}
 .axis,.grow{display:grid;grid-template-columns:220px 1fr;align-items:center}
-.ticks{position:relative;height:22px;font:12px "Geist Mono",monospace;color:var(--muted)}
+.ticks{position:relative;height:22px;font:12px var(--ui);color:var(--muted)}
 .ticks span{position:absolute;transform:translateX(-50%)}
 .track{position:relative;height:100%}
-.gridlines{position:absolute;top:var(--s3);bottom:56px;left:calc(var(--s3) + 220px);right:var(--s3);pointer-events:none}
+.gridlines{position:absolute;top:0;bottom:56px;left:220px;right:0;pointer-events:none}
 .gridlines i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
-.gridlines .now{background:var(--ink);width:2px}
-.gridlines .now::after{content:"today";position:absolute;bottom:-20px;left:6px;font:500 11px "Geist Mono",monospace;color:var(--ink)}
-.grow{align-items:stretch;min-height:54px;border-top:1px solid var(--line);cursor:pointer;border-radius:8px;transition:background-color .2s;text-decoration:none}
+.gridlines .now{background:var(--accent);width:2px}
+.gridlines .now::after{content:"today";position:absolute;bottom:-20px;left:8px;font:500 12px var(--ui);color:var(--accent)}
+.grow{align-items:stretch;min-height:56px;border-top:1px solid var(--line);cursor:pointer;transition:background-color .16s var(--ease);text-decoration:none}
 .grow:hover{background:var(--chip)}
 .grow .lab{align-self:center;font-size:14px;line-height:1.3;padding-right:var(--s2)}
 .grow .lab small{display:block;color:var(--muted);font-size:12px}
-.bar{position:absolute;top:50%;height:20px;margin-top:-10px;border-radius:5px;transform-origin:left;transition:transform .9s var(--ease)}
-.gantt:not(.drawn) .bar{transform:scaleX(0)}
+.bar{position:absolute;top:50%;height:16px;margin-top:-8px;border-radius:2px}
 .bar.school{background:repeating-linear-gradient(-45deg,var(--muted) 0 4px,transparent 4px 8px);box-shadow:inset 0 0 0 1.5px var(--muted)}
 .bar.work{background:var(--accent)}
 .glegend{display:flex;gap:var(--s3);margin-top:var(--s2);font-size:12px;color:var(--muted);flex-wrap:wrap}
-.glegend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.glegend i{display:inline-block;width:16px;height:8px;border-radius:2px;margin-right:8px;vertical-align:0}
 @media (max-width:760px){
   .axis,.grow{grid-template-columns:110px 1fr}
-  .gridlines{left:calc(var(--s3) + 110px)}
+  .gridlines{left:110px}
   .grow .lab small{display:none}
   .ticks span:nth-child(even){display:none}
+  .glegend span:last-child{display:none}
 }
 
 /* experience */
@@ -146,19 +148,39 @@ section{padding:var(--s6) 0 0;position:relative}
 .job:last-child{border-bottom:1px solid var(--line)}
 .job.flash{animation:flash 1.2s var(--ease)}
 @keyframes flash{0%{background:var(--chip)}100%{background:transparent}}
-.job .org{font-weight:600;font-size:18px;letter-spacing:-.02em}
+.job .org{font-weight:500;font-size:18px;letter-spacing:-.01em}
 .job .meta{color:var(--muted);font-size:14px}
-.job h3{font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.2;margin-bottom:var(--s2);max-width:30ch}
-.job ul{list-style:none;display:grid;gap:10px;max-width:64ch}
-.job li{padding-left:22px;position:relative;opacity:.92}
-.job li::before{content:"";position:absolute;left:2px;top:.72em;width:8px;height:2px;background:var(--accent)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s2)}
-.tags span{font:12px "Geist Mono",monospace;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.job h3{font-size:24px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin-bottom:var(--s2);max-width:30ch}
+.job ul{list-style:none;display:grid;gap:8px;max-width:74ch}
+.job li{padding-left:20px;position:relative}
+.job li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--muted)}
+.tags{margin-top:var(--s2);font-size:14px;color:var(--muted)}
+.tags span+span::before{content:", "}
+
+/* projects: one compact row each */
+.proj{display:grid;grid-template-columns:280px minmax(0,1fr) 184px;column-gap:var(--s5);align-items:start;padding:var(--s3) 0;border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj h3{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.proj .kind{color:var(--muted);font-size:14px;margin-top:4px}
+.ptext p{max-width:58ch}
+.ptext .plinks{display:flex;flex-wrap:wrap;gap:4px var(--s3);margin-top:var(--s1);font-size:15px}
+.aitext{font-size:19px;max-width:66ch;margin-top:var(--s2)}
+#ai .head{margin-bottom:0}
+.shot{display:block;position:relative;overflow:hidden;border-radius:4px;border:1px solid var(--line);background:var(--surface);transition:transform .25s var(--ease)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:50% 30%}
+.shot::before,.shot::after{content:"";position:absolute;inset:0;pointer-events:none}
+.shot::before{background:#EDF1FF;mix-blend-mode:multiply}
+.shot::after{background:linear-gradient(to top,rgba(14,17,22,.1),transparent 30%)}
+.shot:hover{transform:translateY(-3px)}
+.shot:active{transform:scale(.99)}
+.txt{font-weight:500;text-decoration:underline;text-decoration-color:var(--muted);text-underline-offset:4px;transition:color .16s var(--ease)}
+.txt:hover{color:var(--accent)}
+.txt:active{color:var(--accent-hover)}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.skills > div{background:var(--surface);padding:var(--s3)}
-.skills h3{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:var(--s1)}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s3)}
+.skills > div{border-top:1px solid var(--line);padding-top:var(--s2)}
+.skills h3{font-size:13px;font-weight:400;color:var(--muted);margin-bottom:var(--s1)}
 .skills p{font-size:17px;font-weight:500;letter-spacing:-.01em}
 .edu{margin-top:var(--s4)}
 .edu div{display:grid;grid-template-columns:280px 1fr auto;gap:var(--s5);padding:var(--s2) 0;border-top:1px solid var(--line);align-items:baseline}
@@ -166,7 +188,7 @@ section{padding:var(--s6) 0 0;position:relative}
 .edu .when{color:var(--muted);font-size:14px}
 .edu b{font-weight:500}
 .edu small{color:var(--muted);font-size:14px}
-.edu .gpa{font:13px "Geist Mono",monospace;color:var(--accent)}
+.edu .gpa{font:13px var(--ui);color:var(--muted)}
 
 /* outside + game */
 .outside{display:grid;grid-template-columns:1fr;max-width:820px}
@@ -174,101 +196,98 @@ section{padding:var(--s6) 0 0;position:relative}
 .list{border-top:1px solid var(--line)}
 .item{display:grid;grid-template-columns:140px 1fr;gap:var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--line)}
 .item .k{color:var(--muted);font-size:14px;padding-top:4px}
-.item .v{font-size:26px;font-weight:600;letter-spacing:-.035em;line-height:1.2}
+.item .v{font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
 .item .v em{font-style:normal;color:var(--muted);font-weight:400}
 .item p{color:var(--muted);margin-top:4px;max-width:52ch;font-size:15px}
-.item.now .v::after{content:"now watching";font:500 11px "Geist Mono",monospace;color:var(--on-accent);background:var(--accent);border-radius:3px;padding:2px 6px;margin-left:10px;vertical-align:5px;letter-spacing:0}
+.item.now .v::after{content:"now watching";font:400 12px var(--ui);color:var(--muted);margin-left:12px;vertical-align:4px;letter-spacing:0}
 
-.wordsec{padding-top:var(--s2)}
-.game{display:grid;grid-template-columns:minmax(0,1fr) 250px 318px;gap:var(--s5);align-items:center;
-  background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:var(--s4);box-shadow:var(--shadow)}
-.game h2{font-size:clamp(30px,3.6vw,40px)}
-.game .hint{color:var(--muted);font-size:16px;margin:var(--s1) 0 0;line-height:1.5;max-width:34ch}
-.board{display:grid;gap:6px;width:250px}
-.brow{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 250px 318px;gap:var(--s5);align-items:center;border-top:1px solid var(--line);padding:var(--s4) 0 0}
+.game .hint{font-size:20px;margin:0;line-height:1.5;max-width:34ch}
+.board{display:grid;gap:4px;width:250px}
+.brow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 .brow.shake{animation:shake .35s}
 @keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
-.tile{aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:6px;font:600 20px "Geist Mono",monospace;text-transform:uppercase}
+.tile{aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--line);border-radius:6px;font:500 20px var(--ui);text-transform:uppercase}
 .tile.filled{border-color:var(--muted)}
-.tile.flip{animation:flip .45s var(--ease) both}
+.tile.flip{animation:flip .4s var(--ease) both}
 @keyframes flip{50%{transform:rotateX(90deg)}}
-.tile.hit{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.tile.near{background:var(--amber);border-color:var(--amber);color:#fff}
+.tile.hit{background:var(--hit);border-color:var(--hit);color:#fff}
+.tile.near{background:var(--amber);border-color:var(--amber);color:var(--ink)}
 .tile.miss{background:var(--miss);border-color:var(--miss);color:#fff}
-.kb{display:grid;gap:5px}
-.krow{display:flex;justify-content:center;gap:3px}
-.key{flex:1;min-width:0;max-width:29px;height:42px;border:0;border-radius:5px;background:var(--chip);color:var(--ink);font:500 12px "Geist Mono",monospace;text-transform:uppercase;cursor:pointer;transition:transform .15s var(--spring),background-color .15s}
-.key.wide{max-width:46px;font-size:10px}
+.kb{display:grid;gap:4px}
+.krow{display:flex;justify-content:center;gap:4px}
+.key{flex:1;min-width:0;max-width:28px;height:40px;border:0;border-radius:6px;background:var(--chip);color:var(--ink);font:500 12px var(--ui);text-transform:uppercase;cursor:pointer;transition:transform .12s var(--ease),background-color .16s var(--ease)}
+.key.wide{max-width:44px;font-size:11px}
 .key:hover{background:var(--chip-hover)}
-.key:active{transform:scale(.9)}
-.key.hit{background:var(--accent);color:var(--on-accent)}
-.key.near{background:var(--amber);color:#fff}
+.key:active{transform:scale(.97)}
+.key.hit{background:var(--hit);color:#fff}
+.key.near{background:var(--amber);color:var(--ink)}
 .key.miss{background:var(--miss);color:#fff;opacity:.6}
 .msg{font-size:14px;min-height:22px;margin-top:var(--s2);color:var(--muted)}
 .reveal{display:none;margin-top:var(--s1);padding-top:var(--s2);border-top:1px solid var(--line);max-width:42ch}
-.reveal.show{display:block;animation:rise .5s var(--spring) both}
+.reveal.show{display:block;animation:rise .3s var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
-.reveal .word{font:600 13px "Geist Mono",monospace;color:var(--accent);letter-spacing:.08em}
+.reveal .word{font:500 15px var(--ui);color:var(--ink);letter-spacing:0}
 .reveal p{font-size:14px;margin-top:4px;line-height:1.5}
 .game .next{font-size:13px;color:var(--muted);margin-top:var(--s2)}
-.game .next b{font:500 13px "Geist Mono",monospace;color:var(--ink);white-space:nowrap}
+.game .next b{font:500 13px var(--ui);color:var(--ink);white-space:nowrap}
 .gfoot{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s2);font-size:12px;color:var(--muted)}
-.gfoot i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 0;vertical-align:-1px}
+.gfoot i{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 0;vertical-align:0}
 .linkbtn{background:none;border:0;font:inherit;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px}
 .linkbtn:hover{color:var(--ink)}
 .linkbtn:active{transform:translateY(1px)}
 
 @media (max-width:900px){
-  .head,.job,.edu div{grid-template-columns:1fr;gap:var(--s1)}
+  .job,.edu div{grid-template-columns:1fr;gap:var(--s1)}
+  .proj{grid-template-columns:minmax(0,1fr) 104px;gap:var(--s2)}
+  .proj .ptext{grid-row:2;grid-column:1/-1}
   .skills{grid-template-columns:1fr 1fr}
-  .game{grid-template-columns:1fr;justify-items:center;padding:var(--s3);gap:var(--s3)}
+  .game{grid-template-columns:1fr;justify-items:center;padding:var(--s3) 0 0;gap:var(--s3)}
   .gintro{justify-self:stretch}
   .kb{width:100%;max-width:360px}
   section{padding-top:var(--s5)}
 }
 @media (max-width:520px){.item{grid-template-columns:1fr;gap:2px}.skills{grid-template-columns:1fr}}
-/* ---------- graph-paper background: fine grid every 24px, stronger rule every 120px ---------- */
-body{background-image:
-  linear-gradient(rgba(31,75,255,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(31,75,255,.075) 1px,transparent 1px),
-  linear-gradient(rgba(31,75,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(31,75,255,.035) 1px,transparent 1px);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px}
+/* ---------- type roles: Schibsted Grotesk for structure and controls, Source Serif for reading ---------- */
+h3,nav,.status,.btn,.cvlink,.skip,.portrait figcaption,.quote figcaption,.quote summary,.axis,.grow,.glegend,.job .org,.job .meta,.tags,.skills,.edu,.item .k,.item .v,
+.proj .kind,.plinks,.chips,.pcard b,.pcard a,.fitsum,.game .next,.gfoot,.msg,.trailers,#palette,.t-toast,footer{font-family:var(--ui)}
 
 /* ---------- command palette ---------- */
-.kbd{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:2px 8px;font:500 12px "Geist Mono",monospace;cursor:pointer}
+.kbd{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:2px 8px;font:500 12px var(--ui);cursor:pointer}
 .kbd:hover{color:var(--ink);border-color:var(--muted)}
-.kbd:active{transform:scale(.96)}
-#palette{margin:12vh auto auto;width:min(560px,calc(100% - 32px));border:1px solid var(--line);border-radius:14px;padding:0;background:var(--surface);color:var(--ink);
-  box-shadow:0 30px 80px -20px rgba(14,17,22,.45)}
-#palette::backdrop{background:rgba(14,17,22,.35);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
-#palette input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font:400 16px "Geist",sans-serif;background:transparent;color:inherit;outline:none}
-#palette ul{list-style:none;max-height:340px;overflow:auto;padding:6px}
-#palette li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+.kbd:active{transform:scale(.97)}
+#palette{margin:12vh auto auto;width:min(560px,calc(100% - 32px));border:1px solid var(--line);border-radius:12px;padding:0;background:var(--surface);color:var(--ink);
+  box-shadow:0 24px 64px -16px rgba(14,17,22,.3)}
+#palette::backdrop{background:rgba(14,17,22,.3)}
+#palette input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 20px;font:400 16px var(--ui);background:transparent;color:inherit;outline:none}
+#palette ul{list-style:none;max-height:340px;overflow:auto;padding:4px}
+#palette li{display:flex;justify-content:space-between;gap:12px;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:14px}
 #palette li small{color:var(--muted);font-size:12px}
 #palette li[aria-selected=true]{background:var(--chip)}
 #palette .empty{color:var(--muted);cursor:default}
 
 /* ---------- fit picker ---------- */
-#fit .head{grid-template-columns:1fr;gap:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;font:500 15px "Geist",sans-serif;cursor:pointer;transition:background-color .15s,border-color .15s,transform .2s var(--spring)}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:8px 16px;font:500 15px var(--ui);cursor:pointer;transition:background-color .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease),transform .12s var(--ease)}
 .chip:hover{border-color:var(--muted)}
-.chip:active{transform:scale(.96)}
-.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .proof{margin-top:var(--s3);display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;min-height:60px}
 .proof .empty{color:var(--muted);font-size:15px;align-self:center}
-.pcard{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:14px 16px;animation:rise .4s var(--spring) both}
-.pcard b{display:block;font-weight:600;letter-spacing:-.01em}
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;animation:rise .3s var(--ease) both}
+.pcard b{display:block;font-weight:500;letter-spacing:0}
 .pcard p{font-size:14px;margin-top:4px;opacity:.9}
-.pcard small{display:inline-block;margin-top:8px;font:12px "Geist Mono",monospace;color:var(--muted)}
+.pcard a{display:inline-block;margin:8px 12px 0 0;font-size:14px}
+.pcard small{display:inline-block;margin-top:8px;font:12px var(--ui);color:var(--muted)}
 .fitsum{margin-top:var(--s2);font-size:14px;color:var(--muted);min-height:22px}
 
 /* ---------- "Email copied" toast: transitions.dev "toast" + "success-check" recipes ---------- */
 :root{
-  --toast-open:350ms;--toast-close:250ms;--toast-distance:16px;--toast-blur:2px;--toast-scale:.97;--toast-ease:cubic-bezier(0.22,1,0.36,1);
-  --check-dur:500ms;--check-rotate-from:80deg;--check-y-amount:14px;--check-blur-from:6px;--check-path-delay:80ms;
-  --check-ease-out:cubic-bezier(0.22,1,0.36,1);--check-ease-bob:cubic-bezier(0.34,1.35,0.64,1)}
+  --toast-open:300ms;--toast-close:200ms;--toast-distance:8px;--toast-blur:0px;--toast-scale:.98;--toast-ease:var(--ease);
+  --check-dur:400ms;--check-rotate-from:0deg;--check-y-amount:0px;--check-blur-from:0px;--check-path-delay:80ms;
+  --check-ease-out:var(--ease);--check-ease-bob:var(--ease)}
 .toastwrap{position:fixed;left:0;right:0;bottom:24px;display:flex;justify-content:center;pointer-events:none;z-index:60}
-.t-toast{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;padding:10px 16px 10px 12px;border-radius:999px;
+.t-toast{display:flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;padding:8px 16px 8px 12px;border-radius:12px;
   box-shadow:0 12px 32px -12px rgba(14,17,22,.45);
   opacity:0;transform:translateY(var(--toast-distance)) scale(var(--toast-scale));filter:blur(var(--toast-blur));will-change:transform,opacity,filter;
   transition:opacity var(--toast-close) var(--toast-ease),transform var(--toast-close) var(--toast-ease),filter var(--toast-close) var(--toast-ease)}
@@ -292,67 +311,46 @@ body{background-image:
   .t-success-check path{animation:none!important;stroke-dashoffset:0!important}}
 
 /* ---------- email menu: mailto does nothing in browsers without a mail app, so offer webmail too ---------- */
-.mailmenu{position:absolute;z-index:65;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px;
+.mailmenu{position:absolute;z-index:65;min-width:220px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;
   box-shadow:0 20px 50px -16px rgba(14,17,22,.35);opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top left;pointer-events:none;
   transition:opacity .18s var(--ease),transform .18s var(--ease)}
 .mailmenu.is-open{opacity:1;transform:none;pointer-events:auto}
-.mailmenu a,.mailmenu button{display:block;width:100%;text-align:left;padding:9px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:400 14px "Geist",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.mailmenu a,.mailmenu button{display:block;width:100%;text-align:left;padding:8px 12px;border:0;border-radius:8px;background:none;color:var(--ink);font:400 14px var(--ui);text-decoration:none;cursor:pointer}
 .mailmenu a:hover,.mailmenu button:hover,.mailmenu a:focus-visible,.mailmenu button:focus-visible{background:var(--chip);outline:none}
-.mailmenu small{display:block;padding:6px 12px 4px;color:var(--muted);font:12px "Geist Mono",monospace}
+.mailmenu small{display:block;padding:8px 12px 4px;color:var(--muted);font:12px var(--ui)}
 
 /* ---------- contact extras ---------- */
 .clock{margin-top:var(--s3);color:var(--muted);font-size:15px}
-.clock b{color:var(--ink);font:500 15px "Geist Mono",monospace}
+.clock b{color:var(--ink);font:500 15px var(--ui)}
 
 /* ---------- trailer links ---------- */
-.trailers{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.trailer{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);
-  background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 10px 4px 8px;transition:border-color .2s,color .2s,transform .25s var(--spring)}
-.trailer svg{width:12px;height:12px;fill:currentColor;transition:transform .3s var(--spring)}
-.trailer:hover{border-color:var(--accent);color:var(--accent)}
-.trailer:hover svg{transform:scale(1.25)}
+.trailers{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.trailer{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;text-decoration:none;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:4px 12px 4px 8px;transition:border-color .16s var(--ease),transform .12s var(--ease)}
+.trailer svg{width:12px;height:12px;fill:currentColor}
+.trailer:hover{border-color:var(--muted)}
 .trailer:active{transform:scale(.97)}
 
 /* ---------- redesign pass ---------- */
 /* typography polish */
 h1,h2,h3,.lede{text-wrap:balance}
 p,li,blockquote{text-wrap:pretty}
-.ticks,.clock b,#countdown,.nnstats b,.tags span{font-variant-numeric:tabular-nums}
-
-/* grain, so flat surfaces don't feel sterile */
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.045;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ticks,.clock b,#countdown,.nnstats b{font-variant-numeric:tabular-nums}
 
 /* skip link */
-.skip{position:absolute;left:16px;top:-60px;z-index:70;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:8px;text-decoration:none;font-size:14px;transition:top .2s var(--ease)}
-.skip:focus{top:16px}
+.skip{position:absolute;left:16px;top:-60px;z-index:70;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;text-decoration:none;font-size:14px;transition:transform .2s var(--ease)}
+.skip:focus{transform:translateY(76px)}
 
-/* hero entrance: transitions.dev "texts-reveal" recipe, one line after another */
-:root{--stagger-dur:700ms;--stagger-distance:14px;--stagger-stagger:90ms;--stagger-blur:4px;--stagger-ease:cubic-bezier(0.22,1,0.36,1)}
-.js .t-stagger-line{opacity:0;transform:translateY(var(--stagger-distance));filter:blur(var(--stagger-blur));
-  transition:opacity var(--stagger-dur) var(--stagger-ease),transform var(--stagger-dur) var(--stagger-ease),filter var(--stagger-dur) var(--stagger-ease);
-  transition-delay:calc(var(--i,0) * var(--stagger-stagger) + 120ms);will-change:transform,opacity,filter}
-.js .t-stagger.is-shown .t-stagger-line{opacity:1;transform:translateY(0);filter:blur(0)}
-h1 .w{display:inline-block}
-@media (prefers-reduced-motion:reduce){.t-stagger-line{transition:none!important}}
-
-/* nav: underline slides to the section you're reading */
+/* nav: underline moves to the section you're reading */
 nav ul{position:relative}
 nav ul a[aria-current=true]{color:var(--ink)}
-.navline{position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--ink);border-radius:2px;opacity:0;pointer-events:none;
-  transition:transform var(--tabs-dur) var(--tabs-ease),width var(--tabs-dur) var(--tabs-ease),opacity .2s}
-
-/* spotlight borders: the border lights up under the cursor */
-.spot{position:relative}
-.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;transition:opacity .35s var(--ease);
-  background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),var(--accent),transparent 70%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.spot:hover::after{opacity:1}
+.navline{position:absolute;left:0;bottom:-8px;height:2px;width:0;background:var(--ink);border-radius:2px;opacity:0;pointer-events:none;
+  transition:transform var(--tabs-dur) var(--tabs-ease),opacity .2s var(--ease)}
 
 /* "Download CV" as a quiet text link: transitions.dev "learn-more-hover" recipe */
-:root{--learn-shift:2px;--learn-spread:8deg;--learn-in:350ms;--learn-out:350ms;--learn-ease:cubic-bezier(0.22,1,0.36,1)}
-.cvlink{display:inline-flex;align-items:center;gap:2px;padding:12px 10px;font-weight:500;font-size:15px;text-decoration:none;color:var(--ink);border-radius:10px;transition:color .2s}
-.cvlink:hover{color:var(--accent)}
+:root{--learn-shift:2px;--learn-spread:8deg;--learn-in:160ms;--learn-out:160ms;--learn-ease:var(--ease)}
+.cvlink{display:inline-flex;align-items:center;gap:4px;padding:12px;font-weight:500;font-size:15px;text-decoration:none;color:var(--ink);border-radius:10px;transition:color .16s var(--ease)}
+.cvlink:hover{color:var(--muted)}
 .cvlink:active{transform:translateY(1px)}
 .t-learn-chevron{display:inline-flex;transform:translateX(0);transition:transform var(--learn-out) var(--learn-ease)}
 .t-learn-chevron svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
@@ -364,7 +362,7 @@ nav ul a[aria-current=true]{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.t-learn-chevron,.t-learn-arm{transition:none!important}}
 
 /* countdown digits pop in as they change: transitions.dev "number-pop-in" recipe */
-:root{--digit-dur:500ms;--digit-distance:8px;--digit-blur:2px;--digit-ease:cubic-bezier(0.34,1.45,0.64,1)}
+:root{--digit-dur:300ms;--digit-distance:6px;--digit-blur:0px;--digit-ease:var(--ease)}
 @keyframes t-digit-pop-in{0%{transform:translateY(var(--digit-distance));opacity:0;filter:blur(var(--digit-blur))}100%{transform:none;opacity:1;filter:blur(0)}}
 #countdown .t-digit{display:inline-block}
 #countdown .t-digit.pop{animation:t-digit-pop-in var(--digit-dur) var(--digit-ease) both}
@@ -384,6 +382,7 @@ nav ul a[aria-current=true]{color:var(--ink)}
     <a class="name" href="#">Pelle Pico</a>
     <div class="navr">
       <ul>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#outside">Outside work</a></li>
@@ -396,51 +395,76 @@ nav ul a[aria-current=true]{color:var(--ink)}
 
   <main id="main">
   <header class="hero">
-    <div class="t-stagger" id="herotext">
-      <span class="status t-stagger-line" style="--i:0"><i></i>Open to student positions in tech, IT, AI and data</span>
-      <h1><span class="w t-stagger-line" style="--i:1">Pelle</span> <span class="w t-stagger-line" style="--i:2">Pico</span></h1>
-      <p class="lede t-stagger-line" style="--i:3">Data science student at CBS, passionate about AI, programming and whatever new technology comes next. <span>I get genuinely excited about technology, how it works under the hood and what it makes possible next, and I do my best work around people who feel the same way.</span></p>
-      <figure class="quote t-stagger-line" style="--i:4">
+    <div id="herotext">
+      <span class="status">Open to AI and data engineering roles</span>
+      <h1>Pelle Pico</h1>
+      <p class="lede">I turn messy data into things people use: dashboards, automations and, lately, machine learning. <span>Data science student at CBS. I follow AI closely, and I learn new tools by building something with them.</span></p>
+      <figure class="quote">
         <blockquote>“He didn't settle for pulling and presenting numbers. He made the effort to understand what we as a company needed to steer by, and turned raw data into well-thought-out, visual KPIs.”</blockquote>
-        <figcaption>From a former employer's recommendation, translated from Danish.</figcaption>
+        <figcaption>From a former employer's recommendation, translated from Danish</figcaption>
         <details>
           <summary>Read the full recommendation</summary>
-          <div class="recbody t-resize">
+          <div class="recbody">
           <p>We have found Pelle to be a professionally skilled, quick-thinking and self-driven employee who quickly got to grips with our data and delivered useful results. He is solution-oriented, works thoroughly and is easy to work with. He took responsibility for his tasks and saw them through without needing close supervision, which has been a clear strength in a remote position.</p>
           <p>One of Pelle's very greatest strengths is his business understanding. He didn't settle for pulling and presenting numbers, but made the effort to understand what we as a company needed to steer by. That enabled him to turn raw data into well-thought-out, visual KPIs, a skill that is essential when working with data and one Pelle masters at a high level.</p>
           <p>We give Pelle our warmest recommendation and are convinced he will be a valuable asset to a future workplace within data, analysis and digitalisation. We wish him all the best going forward, both in his studies and in his working life.</p>
           </div>
         </details>
       </figure>
-      <div class="ctas t-stagger-line" style="--i:5">
+      <div class="ctas">
         <a class="btn" href="mailto:pelle.pico@gmail.com" data-mail aria-haspopup="menu" aria-expanded="false">Email me</a>
-        <a class="cvlink t-learn" href="Pelle_Pico_CV_english_2026_online.pdf" download>Download CV<span class="t-learn-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/></svg></span></a>
+        <a class="cvlink t-learn" href="Pelle_Pico_CV.pdf" download>Download CV<span class="t-learn-chevron" aria-hidden="true"><svg viewBox="0 0 16 16"><path class="t-learn-arm t-learn-arm-top" d="M6 4L10 8"/><path class="t-learn-arm t-learn-arm-bot" d="M10 8L6 12"/></svg></span></a>
       </div>
     </div>
     <figure class="portrait">
       <canvas id="dots" aria-label="Portrait of Pelle drawn with dots" role="img"></canvas>
-      <figcaption id="dotcap">Hover to scatter the dots.</figcaption>
+      <figcaption id="dotcap">Portrait drawn in dots</figcaption>
     </figure>
   </header>
 
-  <section id="word" class="wordsec" aria-labelledby="gtitle">
-    <div class="game spot">
-      <div class="gintro">
-        <h2 id="gtitle">Word of the day</h2>
-        <p class="hint" id="hint"></p>
-        <div class="msg" id="msg" role="status" aria-live="polite"></div>
-        <div class="reveal" id="reveal">
-          <div class="word" id="rword"></div>
-          <p id="rtext"></p>
-        </div>
-        <p class="next">A new word about me every day. Next one in <b id="countdown"></b>.</p>
-        <div class="gfoot">
-          <span><i style="background:var(--accent)"></i>right spot &nbsp;<i style="background:var(--amber)"></i>wrong spot</span>
-          <button class="linkbtn" id="giveup">Reveal the answer</button>
-        </div>
+  <section id="projects">
+    <div class="head">
+      <h2>Projects</h2>
+      <p class="sub">Four separate things I've built outside my jobs. All the code is on <a class="txt" href="https://github.com/PellePico" target="_blank" rel="noopener">my GitHub</a>.</p>
+    </div>
+    <article class="proj">
+      <div><h3>FPL Assistant</h3><p class="kind">App for Fantasy Premier League</p></div>
+      <div class="ptext">
+        <p>Helps you pick your team. It predicts how many points each player will get, and suggests transfers, a lineup and a captain. Written in Python and built with Claude Code.</p>
+        <p class="plinks"><a class="txt" href="https://github.com/PellePico/fpl-assistant" target="_blank" rel="noopener">See the code</a></p>
       </div>
-      <div class="board" id="board" aria-label="Game board"></div>
-      <div class="kb" id="kb"></div>
+      <a class="shot" href="https://github.com/PellePico/fpl-assistant" target="_blank" rel="noopener"><img src="projects/fpl-assistant.webp" width="1300" height="839" alt="FPL Assistant showing a football team with predicted points and recommended transfers" loading="lazy"></a>
+    </article>
+    <article class="proj">
+      <div><h3>Sorting, line by line</h3><p class="kind">Website for learning to code</p></div>
+      <div class="ptext">
+        <p>My fellow students and I had a hard time seeing exactly how the sorting code in our course worked, so I created a website that visualizes it line by line and helped us learn.</p>
+        <p class="plinks"><a class="txt" href="https://pellepico.github.io/sorting-line-by-line/" target="_blank" rel="noopener">Try it</a> <a class="txt" href="https://github.com/PellePico/sorting-line-by-line" target="_blank" rel="noopener">See the code</a></p>
+      </div>
+      <a class="shot" href="https://pellepico.github.io/sorting-line-by-line/" target="_blank" rel="noopener"><img src="projects/sorting-line-by-line.webp" width="1200" height="660" alt="Bubble sort code with one line highlighted, next to the numbers it just swapped" loading="lazy"></a>
+    </article>
+    <article class="proj">
+      <div><h3>Veo football hackathon</h3><p class="kind">Match analysis with tracking data</p></div>
+      <div class="ptext">
+        <p>Two teams had almost the same number of shots, but one won by two goals. I found that the winners had better chances, not more of them, and built a viewer that replays the goals.</p>
+        <p class="plinks"><a class="txt" href="https://github.com/PellePico/veo-sprint-analysis" target="_blank" rel="noopener">See the code</a></p>
+      </div>
+      <a class="shot" href="https://github.com/PellePico/veo-sprint-analysis" target="_blank" rel="noopener"><img src="projects/veo-goal-viewer.webp" width="950" height="760" alt="Goal viewer showing player positions and which team controls each part of the pitch" loading="lazy"></a>
+    </article>
+    <article class="proj">
+      <div><h3>Premier League expected goals</h3><p class="kind">Data analysis of a full season</p></div>
+      <div class="ptext">
+        <p>I wanted to dive into player data from the 2020/21 season and see how well players really performed, compared with the chances they got. Done in Python.</p>
+        <p class="plinks"><a class="txt" href="https://github.com/PellePico/PL_Case" target="_blank" rel="noopener">See the code</a></p>
+      </div>
+      <a class="shot" href="https://github.com/PellePico/PL_Case" target="_blank" rel="noopener"><img src="projects/premier-league-xg.webp" width="1000" height="804" alt="Scatter plot of goals scored against expected goals for each player" loading="lazy"></a>
+    </article>
+  </section>
+
+  <section id="ai">
+    <div class="head">
+      <h2>How I work with AI</h2>
+      <p class="aitext">I code in Python and SQL, follow AI closely, and build my own projects with Claude Code in my spare time. I try new AI tools as they come out, and keep using the ones that actually help me.</p>
     </div>
   </section>
 
@@ -457,10 +481,10 @@ nav ul a[aria-current=true]{color:var(--ink)}
   <section id="experience">
     <div class="head">
       <h2>Experience</h2>
-      <p class="sub">Three years of student jobs in data, each with more responsibility than the last.</p>
+      <p class="sub">Three years of student jobs in data, each with more responsibility than the last</p>
     </div>
 
-    <div class="gantt spot" id="gantt">
+    <div class="gantt" id="gantt">
       <div class="gridlines" id="gridlines"></div>
       <div class="axis"><span></span><div class="ticks" id="ticks"></div></div>
       <div id="rows"></div>
@@ -475,7 +499,7 @@ nav ul a[aria-current=true]{color:var(--ink)}
           <li>Joined a fairly analog company as the only person with a technical profile.</li>
           <li>Developed a suite of Power BI dashboards giving management up-to-date KPIs.</li>
           <li>Set up Power Automate flows that refresh the data every month, removing the manual reporting work entirely.</li>
-          <li>Found the solutions myself and made sure they were actually adopted by the people using them.</li>
+          <li>Got the solutions adopted. Colleagues told me they saved them time and effort.</li>
         </ul>
         <div class="tags"><span>Power BI</span><span>Power Automate</span><span>Driving adoption</span></div>
       </div>
@@ -486,9 +510,9 @@ nav ul a[aria-current=true]{color:var(--ink)}
       <div>
         <h3>Analysis and data pipelines for partner banks across Denmark</h3>
         <ul>
-          <li>Daily data analysis in SAS and SQL.</li>
-          <li>Built visualizations in Power BI and Tableau.</li>
-          <li>Helped set up pipelines that deliver monthly and quarterly data to stakeholders in banks around the country.</li>
+          <li>Helped set up pipelines that deliver monthly and quarterly data to banks around the country.</li>
+          <li>The recipients were outside the company, so the deliveries simply had to work every time.</li>
+          <li>Analysed data daily in SAS and SQL, and built visualizations in Power BI and Tableau.</li>
         </ul>
         <div class="tags"><span>SAS</span><span>SQL</span><span>Power BI</span><span>Tableau</span><span>Data pipelines</span></div>
       </div>
@@ -497,13 +521,13 @@ nav ul a[aria-current=true]{color:var(--ink)}
     <div class="job" id="job-sg">
       <div><div class="org">Semler Gruppen</div><div class="meta">People &amp; Analytics<br>Jun 2023 – Aug 2025</div></div>
       <div>
-        <h3>Two years of people analytics in a large organisation</h3>
+        <h3>HR data analysis for a large organisation</h3>
         <ul>
-          <li>Learned to work in a structured, detail-oriented way.</li>
-          <li>Built patience and clear communication inside a large company.</li>
-          <li>Learned to stay calm and in good spirits in a busy environment.</li>
+          <li>Analysed HR data for internal use, working in SAP SuccessFactors.</li>
+          <li>Handled ad hoc data tasks for the People &amp; Analytics department.</li>
+          <li>Stayed for more than two years, alongside my bachelor's degree.</li>
         </ul>
-        <div class="tags"><span>People analytics</span></div>
+        <div class="tags"><span>SAP SuccessFactors</span><span>HR data</span><span>Ad hoc analysis</span></div>
       </div>
     </div>
   </section>
@@ -511,13 +535,13 @@ nav ul a[aria-current=true]{color:var(--ink)}
   <section id="skills">
     <div class="head">
       <h2>Skills &amp; education</h2>
-      <p class="sub">A business-and-IT bachelor's, a data science master's in progress, and a habit of picking up new tools fast.</p>
+      <p class="sub">A business-and-IT bachelor's, a data science master's in progress, and a habit of picking up new tools fast</p>
     </div>
-    <div class="skills spot">
-      <div><h3>Programming &amp; analysis</h3><p>Python, SQL, SAS, Excel</p></div>
-      <div><h3>Visualization</h3><p>Power BI, Tableau</p></div>
+    <div class="skills">
+      <div><h3>Programming</h3><p>Python, SQL, SAS</p></div>
+      <div><h3>Visualization</h3><p>Power BI, Tableau, Excel</p></div>
       <div><h3>Automation &amp; process</h3><p>Power Automate, BPMN</p></div>
-      <div><h3>Currently learning</h3><p>Machine learning, AI tooling</p></div>
+      <div><h3>AI &amp; development</h3><p>Claude Code, Git, GitHub</p></div>
     </div>
     <div class="edu">
       <div><span class="when">2026 – 2028</span><span><b>MSc Data Science &amp; Business Administration</b><br><small>Copenhagen Business School</small></span><span></span></div>
@@ -529,14 +553,14 @@ nav ul a[aria-current=true]{color:var(--ink)}
   <section id="outside">
     <div class="head">
       <h2>Outside work</h2>
-      <p class="sub">The rest of me: big on TV, film and jiu-jitsu.</p>
+      <p class="sub">The rest of me: big on TV, film and jiu-jitsu</p>
     </div>
     <div class="outside">
       <div class="list">
         <div class="item now">
           <div class="k">Current obsession</div>
-          <div><div class="v">Silo</div><p>A whole society living underground, told never to look outside. I'm completely hooked, and I have theories.</p>
-            <div class="trailers"><a class="trailer" href="https://www.youtube.com/watch?v=8ZYhuvIv1pA" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>Silo trailer</a></div></div>
+          <div><div class="v">The Americans</div><p>Two Soviet spies living as an ordinary couple outside Washington. Six seasons on Disney+, and I'm completely hooked.</p>
+            <div class="trailers"><a class="trailer" href="https://www.youtube.com/watch?v=wt7NPuabEgQ" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z"/></svg>The Americans trailer</a></div></div>
         </div>
         <div class="item">
           <div class="k">All-time favorites</div>
@@ -549,24 +573,48 @@ nav ul a[aria-current=true]{color:var(--ink)}
         </div>
         <div class="item">
           <div class="k">Getting around</div>
-          <div><div class="v">By bike. Everywhere.</div><p>If it's in Copenhagen, I can bike there, rain or shine.</p></div>
+          <div><div class="v">By bike, everywhere</div><p>If it's in Copenhagen, I can bike there, rain or shine.</p></div>
         </div>
         <div class="item">
           <div class="k">Travel</div>
-          <div><div class="v">Always planning the next trip</div><p>I've seen most of Europe, and recently Vietnam, Thailand, Taiwan, Japan and the USA. Someday, hopefully, Central and South America.</p></div>
+          <div><div class="v">I love travelling</div><p>I visited Asia and the US in 2026, and I'd love to explore more. Maybe South America next.</p></div>
         </div>
       </div>
 
     </div>
   </section>
 
+  <section id="word" class="wordsec" aria-labelledby="gtitle">
+    <div class="head">
+      <h2 id="gtitle">Word of the day</h2>
+      <p class="sub">A small word game. Guess the five-letter word in six tries. Every answer has something to do with me, and there's a new one each day.</p>
+    </div>
+    <div class="game">
+      <div class="gintro">
+        <p class="hint" id="hint"></p>
+        <div class="msg" id="msg" role="status" aria-live="polite"></div>
+        <div class="reveal" id="reveal">
+          <div class="word" id="rword"></div>
+          <p id="rtext"></p>
+        </div>
+        <p class="next">Next word in <b id="countdown"></b>.</p>
+        <div class="gfoot">
+          <span><i style="background:var(--hit)"></i>right spot &nbsp;<i style="background:var(--amber)"></i>wrong spot</span>
+          <button class="linkbtn" id="giveup">Reveal the answer</button>
+        </div>
+      </div>
+      <div class="board" id="board" aria-label="Game board"></div>
+      <div class="kb" id="kb"></div>
+    </div>
+  </section>
+
   <section class="contact" id="contact">
-    <h2>Let's talk.</h2>
-    <p class="sub">Based in Copenhagen, and happy to travel for work.</p>
+    <h2>Let's talk</h2>
+    <p class="sub">Based in Copenhagen, and happy to travel for work. You can also find me on <a class="txt" href="https://www.linkedin.com/in/pelle-pico" target="_blank" rel="noopener">LinkedIn</a> and <a class="txt" href="https://github.com/PellePico" target="_blank" rel="noopener">GitHub</a>.</p>
     <div class="ctas">
       <a class="btn" href="mailto:pelle.pico@gmail.com" data-mail aria-haspopup="menu" aria-expanded="false">pelle.pico@gmail.com</a>
       <button class="btn ghost" id="copy">Copy email</button>
-      <a class="btn ghost" href="Pelle_Pico_CV_english_2026_online.pdf" download>Download CV</a>
+      <a class="btn ghost" href="Pelle_Pico_CV.pdf" download>Download CV</a>
     </div>
     <p class="clock" id="clock"></p>
   </section>
@@ -590,6 +638,9 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const pointer = { x: -1e4, y: -1e4, t: 0 };
 addEventListener("pointermove", e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.t = performance.now(); }, { passive: true });
+// Touch: scatter where the finger lands, and settle again when it lifts
+addEventListener("pointerdown", e => { pointer.x = e.clientX; pointer.y = e.clientY; pointer.t = performance.now(); }, { passive: true });
+for (const ev of ["pointerup", "pointercancel"]) addEventListener(ev, e => { if (e.pointerType === "touch") setTimeout(() => { pointer.x = pointer.y = -1e4; pointer.t = 0; }, 350); });
 document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; });
 
 /* ================= Dot portrait ================= */
@@ -631,7 +682,7 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
       if (reduceMotion) { x[k] = hx[k]; y[k] = hy[k]; }
       else { const a = Math.random() * 6.283, d = 200 + Math.random() * 500; x[k] = IW / 2 + Math.cos(a) * d; y[k] = IH / 2 + Math.sin(a) * d; }
     }
-    document.getElementById("dotcap").textContent = `${N.toLocaleString("en")} dots. Hover to scatter them.`;
+    document.getElementById("dotcap").textContent = `${N.toLocaleString("en")} dots, ${matchMedia("(hover: hover)").matches ? "hover" : "touch"} to scatter them`;
     resize(); requestAnimationFrame(frame);
   };
 
@@ -687,25 +738,10 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
   }
 })();
 
-/* ================= Recommendation: smooth expand ================= */
+/* ================= Recommendation: expand ================= */
 (() => {
-  const det = document.querySelector(".quote details"), body = det.querySelector(".recbody"), sum = det.querySelector("summary");
-  const label = () => sum.textContent = det.open ? "Show less" : "Read the full recommendation";
-  sum.addEventListener("click", e => {
-    e.preventDefault();
-    if (reduceMotion) { det.open = !det.open; label(); return; }
-    const done = f => body.addEventListener("transitionend", function h(ev) { if (ev.propertyName === "height") { body.removeEventListener("transitionend", h); f(); } });
-    if (det.open) {
-      body.style.height = body.scrollHeight + "px";
-      requestAnimationFrame(() => requestAnimationFrame(() => body.style.height = "0px"));
-      done(() => { det.open = false; body.style.height = ""; label(); });
-      sum.textContent = "Read the full recommendation";
-    } else {
-      det.open = true; body.style.height = "0px"; label();
-      requestAnimationFrame(() => requestAnimationFrame(() => body.style.height = body.scrollHeight + "px"));
-      done(() => body.style.height = "");
-    }
-  });
+  const det = document.querySelector(".quote details"), sum = det.querySelector("summary");
+  det.addEventListener("toggle", () => sum.textContent = det.open ? "Show less" : "Read the full recommendation");
 })();
 
 /* ================= Timeline ================= */
@@ -733,39 +769,47 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
     if (it.id) { r.href = "#" + it.id; r.addEventListener("click", () => { const j = document.getElementById(it.id); j.classList.remove("flash"); void j.offsetWidth; j.classList.add("flash"); }); }
     const l = pos(...it.a), w = pos(...it.b) - l;
     r.title = `${it.t}: ${fmt(it.a)} – ${fmt(it.b)}`;
-    r.innerHTML = `<div class="lab">${it.t}<small>${it.o}</small></div><div class="track"><div class="bar ${it.k}" style="left:${l}%;width:${w}%;transition-delay:${idx * 120}ms"></div></div>`;
+    r.innerHTML = `<div class="lab">${it.t}<small>${it.o}</small></div><div class="track"><div class="bar ${it.k}" style="left:${l}%;width:${w}%"></div></div>`;
     rows.appendChild(r);
   });
-  const g = document.getElementById("gantt");
-  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { g.classList.add("drawn"); o.disconnect(); } }), { threshold: .3 }).observe(g);
 })();
 
 /* ================= Word of the day ================= */
 (() => {
   // Each word: [answer, hint shown before solving, what it says about me]
   const WORDS = [
-    ["solve", "What I do when things look bleak.", "At Helge Frandsen I was the only technical person in the building, so every problem was mine to solve. I like it that way."],
-    ["query", "What I write in SQL every day.", "SAS and SQL were my daily tools at Totalkredit, pulling data for banks across Denmark."],
-    ["build", "What I did at Helge Frandsen, from scratch.", "I built their automated reporting environment on my own, from the first dashboard to the monthly refresh."],
-    ["silos", "My current TV obsession.", "I'm deep into Silo right now. Completely hooked, and I have theories."],
-    ["chart", "What a good dashboard is made of.", "Power BI and Tableau, with charts that management actually opens."],
-    ["flows", "What Power Automate runs on.", "My flows refresh reporting data every month, so nobody has to do it by hand."],
+    ["solve", "What I do when things look bleak.", "Give me a problem nobody has an answer to yet and I'm happy."],
+    ["error", "What my code says before it says anything nice.", "Usually a missing bracket. Always my fault."],
+    ["query", "A question you ask a database.", "I write a lot of these in SQL. The database always answers, just not always what I meant."],
+    ["rainy", "Copenhagen, for most of the year.", "I bike anyway. Arriving dry is for people with cars."],
+    ["build", "What I would rather do than talk about it.", "I learn new things by making something with them."],
+    ["nerdy", "Predicting fantasy football points with machine learning.", "I built an app to pick my fantasy team. I regret nothing."],
+    ["spies", "Who my current TV obsession is about.", "I'm deep into The Americans right now. Six seasons, and I'm completely hooked."],
+    ["chart", "What a good dashboard is made of.", "The best ones make you say 'oh' within three seconds."],
+    ["couch", "Where I do my research on Soviet spies.", "The Americans has six seasons. The couch and I are in this together."],
+    ["flows", "What automations run on.", "If I have to do something boring twice, I automate it."],
     ["guard", "A position in Brazilian jiu-jitsu.", "In BJJ you can be on your back in guard and still be in control. A useful mindset for busy weeks."],
+    ["choke", "Fine at jiu-jitsu, less fine in a presentation.", "The only hobby where a friend chokes you and you say thanks afterwards."],
     ["learn", "Something I do quickly.", "New tool, new domain, new team: I pick things up fast and enjoy the ramp-up."],
     ["cycle", "How I get around Copenhagen.", "I bike everywhere. Rain, wind, doesn't matter."],
-    ["model", "What data scientists fit.", "Building models properly is exactly what I'm at CBS to learn."],
+    ["merge", "What Git does right before everything breaks.", "Merge conflicts: the only fights I get into outside the jiu-jitsu gym."],
+    ["model", "What data scientists train, and runways employ.", "I only work with the first kind."],
     ["hoops", "What I played for years.", "Many years of high-level basketball taught me how to work as a team toward one goal."],
+    ["excel", "A program, and what I try to do at work.", "Every data project starts or ends in a spreadsheet. Usually both."],
     ["pivot", "An Excel table, or a change of plan.", "I use both. When a plan stops working, I change course fast."],
-    ["focus", "What I keep when it gets busy.", "Staying calm and in good spirits in a busy environment is something I learned early at Semler."],
+    ["focus", "What I keep when it gets busy.", "Staying calm and in good spirits is half the job."],
+    ["bench", "Where your best fantasy player sits on the day he scores three.", "Every Fantasy Premier League manager knows the pain. I built an app about it."],
     ["alien", "Who shows up in my favourite film.", "Arrival: a linguist decodes an alien language by finding the patterns in it. My all-time favourite film."],
+    ["sweat", "The dress code at jiu-jitsu.", "Nobody looks cool in week one. Or in week fifty."],
     ["belts", "What you earn slowly in jiu-jitsu.", "BJJ belts take years. I'm fine with slow progress as long as it's real."],
-    ["trips", "What I'm always planning.", "Most of Europe, then Vietnam, Thailand, Taiwan, Japan and the USA. Central and South America are on the wish list."],
+    ["agent", "An AI that takes actions, not just answers.", "Claude Code is the one I use most. I build my own projects with it in my spare time."],
+    ["trips", "What I love going on.", "I visited Asia and the US in 2026. Maybe South America next."],
   ];
   const now = new Date();
   const dayNum = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
   const [ANSWER, HINT, TEXT] = WORDS[dayNum % WORDS.length];
   const KEY = "pp-word-" + dayNum, ROWS = 6;
-  document.getElementById("hint").textContent = "Five letters, six tries. Hint: " + HINT;
+  document.getElementById("hint").textContent = "Today's hint: " + HINT;
 
   const board = document.getElementById("board"), kb = document.getElementById("kb"), msg = document.getElementById("msg");
   let row = 0, col = 0, done = false, guesses = [];
@@ -823,16 +867,16 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
     setTimeout(cb, step ? 5 * step + 300 : 0);
   }
   function after(guess) {
-    if (guess === ANSWER) return finish(`Solved in ${row + 1}/6.`);
-    if (row === ROWS - 1) return finish("Out of tries.");
+    if (guess === ANSWER) return finish(`Solved in ${row + 1}/6`);
+    if (row === ROWS - 1) return finish("Out of tries");
     row++; col = 0; done = false;
   }
   function submit() {
     const br = board.children[row];
     const reject = text => { br.classList.remove("shake"); void br.offsetWidth; br.classList.add("shake"); msg.textContent = text; };
-    if (col < 5) return reject("Five letters, please.");
+    if (col < 5) return reject("Five letters, please");
     const guess = grid[row].map(t => t.textContent).join("");
-    if (dict && guess !== ANSWER && !dict.has(guess)) return reject("Not in the word list.");
+    if (dict && guess !== ANSWER && !dict.has(guess)) return reject("Not in the word list");
     done = true;
     guesses.push(guess); save();
     paint(row, guess, score(guess), true, () => after(guess));
@@ -856,7 +900,7 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
     if (done) return; done = true;
     for (let i = 0; i < 5; i++) { grid[row][i].textContent = ""; grid[row][i].classList.remove("filled"); }
     guesses.push(ANSWER); save();
-    paint(row, ANSWER, Array(5).fill("hit"), true, () => finish("Revealed."));
+    paint(row, ANSWER, Array(5).fill("hit"), true, () => finish("Revealed"));
   });
   addEventListener("keydown", e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -880,10 +924,12 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
     ["Build dashboards", "Power BI dashboards that give Helge Frandsen's management up-to-date KPIs, plus Power BI and Tableau work at Totalkredit.", "Helge Frandsen, Totalkredit"],
     ["Automate boring work", "Power Automate flows that refresh reporting data every month, so nobody has to do it by hand anymore.", "Helge Frandsen, 2026"],
     ["Write SQL", "Daily analysis in SQL and SAS, feeding monthly and quarterly data to banks across Denmark.", "Totalkredit, 2025–26"],
-    ["Code in Python", "Used throughout my bachelor's in data analysis, and the core language of my data science master's.", "ITU, CBS"],
+    ["Code in Python", "What I write most of my own projects in, from FPL Assistant to my football analyses.", "FPL Assistant, Veo, Premier League", "https://github.com/PellePico"],
+    ["Use machine learning", "FPL Assistant uses it to predict how many points each player will get in Fantasy Premier League.", "FPL Assistant, 2026", "https://github.com/PellePico/fpl-assistant"],
+    ["Build with AI", "I build my own projects with Claude Code in my spare time, and try new AI tools as they come out.", "FPL Assistant, 2026", "#ai"],
     ["Work independently", "I was the only technical person at Helge Frandsen, so I found the solutions myself and got them adopted.", "Helge Frandsen, 2026"],
     ["Drive change", "Took a fairly analog company from manual reporting to automated dashboards, and made sure people actually used them.", "Helge Frandsen, 2026"],
-    ["Pick up new tech fast", "Quick learner by nature. Curious about AI and new tooling, and happy to dive into a tool I haven't touched before.", "Every job so far"],
+    ["Pick up new tech fast", "At Helge Frandsen there was nobody technical to ask, so I learned what I needed and built it.", "Helge Frandsen, 2026"],
     ["Play on a team", "Many years of high-level basketball, and two years in Semler's People & Analytics team.", "Semler Gruppen, basketball"],
   ];
   const chips = document.getElementById("chips"), proof = document.getElementById("proof"), sum = document.getElementById("fitsum");
@@ -894,15 +940,16 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
     chips.appendChild(b);
   });
   function draw() {
-    if (!picked.size) { proof.innerHTML = '<p class="empty">Select one or more of the above.</p>'; sum.textContent = ""; return; }
+    if (!picked.size) { proof.innerHTML = '<p class="empty">Select one or more of the above</p>'; sum.textContent = ""; return; }
     proof.innerHTML = "";
     [...picked].sort((a, b) => a - b).forEach(i => {
-      const [need, text, src] = NEEDS[i], c = document.createElement("div"); c.className = "pcard spot";
+      const [need, text, src, url] = NEEDS[i], c = document.createElement("div"); c.className = "pcard";
       c.innerHTML = `<b></b><p></p><small></small>`;
       c.querySelector("b").textContent = need; c.querySelector("p").textContent = text; c.querySelector("small").textContent = src;
+      if (url) { const a = document.createElement("a"); a.className = "txt"; a.href = url; a.textContent = url[0] === "#" ? "Read how" : "See the code"; if (url[0] !== "#") { a.target = "_blank"; a.rel = "noopener"; } c.querySelector("small").before(a); }
       proof.appendChild(c);
     });
-    sum.textContent = picked.size === NEEDS.length ? "All of them. Sounds like we should talk." : `${picked.size} of ${NEEDS.length} selected. Each one is backed by real experience.`;
+    sum.textContent = picked.size === NEEDS.length ? "All of them. Sounds like we should talk." : `${picked.size} of ${NEEDS.length} selected. Each one is backed by a job or a project.`;
   }
   draw();
 })();
@@ -915,7 +962,10 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
   const CMDS = [
     ["Email Pelle", "Action", () => { const b = document.querySelector("#contact [data-mail]"); b.scrollIntoView({ block: "center" }); window.openMailMenu(b); }],
     ["Copy email address", "Action", copyEmail],
-    ["Download CV", "Action", () => { const a = document.createElement("a"); a.href = "Pelle_Pico_CV_english_2026_online.pdf"; a.download = ""; a.click(); }],
+    ["Download CV", "Action", () => { const a = document.createElement("a"); a.href = "Pelle_Pico_CV.pdf"; a.download = ""; a.click(); }],
+    ["Open GitHub", "Link", () => window.open("https://github.com/PellePico", "_blank", "noopener")],
+    ["Open LinkedIn", "Link", () => window.open("https://www.linkedin.com/in/pelle-pico", "_blank", "noopener")],
+    ["Go to projects", "Navigate", go("projects")],
     ["Go to experience", "Navigate", go("experience")],
     ["Go to skills & education", "Navigate", go("skills")],
     ["Go to word of the day", "Navigate", go("word")],
@@ -1015,14 +1065,11 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
     const weekend = day === "Saturday" || day === "Sunday";
     const doing = h < 7 ? "asleep, like any sensible person"
       : weekend ? "either getting ahead on next week's reading, on the mat at the BJJ gym, or one episode deeper into a TV show than I planned"
-      : h < 9 ? "biking across town" : h < 17 ? "at CBS or at work" : h < 20 ? "on the mat at the BJJ gym" : "one episode deeper into a TV show than I planned";
+      : h < 9 ? "biking across town" : h < 17 ? "at CBS or building something" : h < 20 ? "on the mat at the BJJ gym" : "one episode deeper into a TV show than I planned";
     clock.innerHTML = `It's <b>${day} ${time}</b> in Copenhagen, so I'm probably ${doing}. Email me anyway.`;
   }
   tick(); setInterval(tick, 30000);
 })();
-
-/* ================= Hero entrance ================= */
-requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById("herotext").classList.add("is-shown")));
 
 /* ================= Nav: current section ================= */
 (() => {
@@ -1030,10 +1077,11 @@ requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(
   const place = a => {
     links.forEach(l => l.setAttribute("aria-current", l === a));
     if (!a) { line.style.opacity = 0; return; }
-    line.style.opacity = 1; line.style.width = a.offsetWidth + "px"; line.style.transform = `translateX(${a.parentElement.offsetLeft}px)`;
+    line.style.opacity = 1; line.style.width = "1px"; line.style.transformOrigin = "left";
+    line.style.transform = `translateX(${a.parentElement.offsetLeft}px) scaleX(${a.offsetWidth})`;
   };
   const byId = Object.fromEntries(links.map(a => [a.getAttribute("href").slice(1), a]));
-  const seen = new Map(["fit", "experience", "skills", "outside", "contact"].map(id => [id, false]));
+  const seen = new Map(["projects", "fit", "experience", "skills", "outside", "contact"].map(id => [id, false]));
   const io = new IntersectionObserver(es => {
     es.forEach(e => seen.set(e.target.id, e.isIntersecting));
     const cur = [...seen].filter(([, v]) => v).map(([k]) => k).pop();
@@ -1042,13 +1090,6 @@ requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById(
   seen.forEach((_, id) => io.observe(document.getElementById(id)));
   addEventListener("resize", () => place(links.find(l => l.getAttribute("aria-current") === "true")));
 })();
-
-/* ================= Spotlight borders ================= */
-document.addEventListener("pointermove", e => {
-  const el = e.target.closest && e.target.closest(".spot"); if (!el) return;
-  const r = el.getBoundingClientRect();
-  el.style.setProperty("--mx", e.clientX - r.left + "px"); el.style.setProperty("--my", e.clientY - r.top + "px");
-}, { passive: true });
 </script>
 </body>
 </html>
