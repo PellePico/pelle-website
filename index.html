@@ -155,6 +155,19 @@ h1{font-size:clamp(56px,8vw,112px);line-height:.92;margin:var(--s2) 0 var(--s4)}
 @keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){.cue{display:none}}
 
+/* ---------- "back to top": appears once the first screen is out of view ---------- */
+.totop{position:fixed;right:24px;bottom:24px;z-index:14;display:flex;align-items:center;justify-content:center;gap:10px;min-width:48px;height:48px;padding:0 20px;border:0;border-radius:24px;
+  background:var(--ink);color:var(--bg);font:500 15px var(--ui);cursor:pointer;box-shadow:0 8px 24px -8px rgba(14,17,22,.4);opacity:0;visibility:hidden;transform:translateY(16px);
+  transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s,background-color .16s var(--ease)}
+.totop.on{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.totop:hover{background:var(--btn-hover)}
+.totop:active{transform:scale(.96)}
+.totop:focus-visible{border-radius:24px}
+.totop svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease)}
+.totop:hover svg{transform:translateY(-2px)}
+@media (max-width:860px){.totop{padding:0}.totop span{display:none}   /* just the arrow on phones */
+  .totop{right:16px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 60px)}}
+
 /* ---------- sections ---------- */
 section{padding:var(--s6) 0 0;position:relative}
 .head{margin-bottom:var(--s4)}
@@ -473,6 +486,7 @@ p,li,blockquote{text-wrap:pretty}
     </figure>
   </header>
 
+  <button class="totop" id="totop" type="button" aria-label="Back to top"><span>Back to top</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5v-11M3.5 7L8 2.5 12.5 7"/></svg></button>
   <button class="cue" id="cue" type="button">Scroll down, my face falls apart<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M3.5 9L8 13.5 12.5 9"/></svg></button>
 
   <div id="story">
@@ -1055,6 +1069,16 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
       scrollTo({ top: from + (to - from) * v * v * (3 - 2 * v), behavior: "instant" });
       if (v < 1) requestAnimationFrame(step);
     });
+  });
+})();
+
+/* ================= Back to top ================= */
+(() => {
+  const b = document.getElementById("totop"), show = () => b.classList.toggle("on", scrollY > innerHeight * .9);
+  show(); addEventListener("scroll", show, { passive: true });
+  b.addEventListener("click", () => {
+    scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+    document.querySelector("nav .name").focus({ preventScroll: true, focusVisible: false });
   });
 })();
 
