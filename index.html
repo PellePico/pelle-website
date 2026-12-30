@@ -55,7 +55,12 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-color:var(--accent) transparent}
+body{scrollbar-color:auto}                        /* only the page's own scroll bar is blue */
+@supports not (scrollbar-color:auto){             /* older Safari */
+  html::-webkit-scrollbar{width:12px}
+  html::-webkit-scrollbar-thumb{background:var(--accent);border:3px solid var(--bg);border-radius:6px}
+}
 body{background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--read);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 .wrap{max-width:1120px;margin:0 auto;padding:0 var(--s3);position:relative}
 a{color:inherit}
@@ -310,7 +315,7 @@ section{padding:var(--s6) 0 0;position:relative}
 @media (max-width:520px){.item{grid-template-columns:1fr;gap:2px}.skills{grid-template-columns:1fr}}
 /* ---------- type roles: Schibsted Grotesk for structure and controls, Source Serif for reading ---------- */
 h3,nav,.btn,.cvlink,.skip,.quote figcaption,.quote summary,.axis,.grow,.glegend,.job .org,.job .meta,.tags,.skills,.edu,.item .k,.item .v,
-.proj .kind,.plinks,.chips,.pcard b,.pcard a,.fitsum,.game .next,.gfoot,.msg,.trailers,#palette,.t-toast,footer{font-family:var(--ui)}
+.proj .kind,.plinks,.chips,.fitsum,.game .next,.gfoot,.msg,.trailers,#palette,.t-toast,footer{font-family:var(--ui)}
 
 /* ---------- command palette ---------- */
 .kbd{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:2px 8px;font:500 12px var(--ui);cursor:pointer}
@@ -327,19 +332,19 @@ h3,nav,.btn,.cvlink,.skip,.quote figcaption,.quote summary,.axis,.grow,.glegend,
 #palette .empty{color:var(--muted);cursor:default}
 
 /* ---------- fit picker ---------- */
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:8px 16px;font:500 15px var(--ui);cursor:pointer;transition:background-color .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease),transform .12s var(--ease)}
+.chips{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;position:relative}
+.chip{position:relative;isolation:isolate;max-width:100%;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer;transition:border-color .16s var(--ease),transform .12s var(--ease)}
+.chip button{display:block;width:100%;border:0;border-radius:5px;background:none;color:inherit;padding:8px 16px;font:500 15px var(--ui);text-align:left;cursor:pointer}
 .chip:hover{border-color:var(--muted)}
 .chip:active{transform:scale(.97)}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.proof{margin-top:var(--s3);display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;min-height:60px}
-.proof .empty{color:var(--muted);font-size:15px;align-self:center}
-.pcard{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px 20px;animation:rise .3s var(--ease) both}
-.pcard b{display:block;font-weight:500;letter-spacing:0}
-.pcard p{font-size:14px;margin-top:4px;opacity:.9}
-.pcard a{display:inline-block;margin:8px 12px 0 0;font-size:14px}
-.pcard small{display:inline-block;margin-top:8px;font:12px var(--ui);color:var(--muted)}
-.fitsum{margin-top:var(--s2);font-size:14px;color:var(--muted);min-height:22px}
+.chip.on{background:none;border-color:transparent}
+.chip.on:active{transform:scale(.99)}
+.chip.on::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:6px;border:1px solid var(--ink);background:var(--surface);transform-origin:0 0}
+.chip .more{padding:0 16px 14px;animation:rise .3s var(--ease) both}
+.chip .more p{font:14px/1.6 var(--read);opacity:.9}
+.chip .more a{display:inline-block;margin:8px 12px 0 0;font-size:14px}
+.chip .more small{display:inline-block;margin-top:8px;font:12px var(--ui);color:var(--muted)}
+.fitsum{margin-top:var(--s3);font-size:14px;color:var(--muted);min-height:22px}
 
 /* ---------- "Email copied" toast: transitions.dev "toast" + "success-check" recipes ---------- */
 :root{
@@ -549,7 +554,6 @@ p,li,blockquote{text-wrap:pretty}
       <p class="sub">Pick what your team needs. I'll show you where I've already done it.</p>
     </div>
     <div class="chips" id="chips" role="group" aria-label="What your team needs"></div>
-    <div class="proof" id="proof" aria-live="polite"></div>
     <p class="fitsum" id="fitsum"></p>
   </section>
 
@@ -1285,26 +1289,36 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
     ["Pick up new tech fast", "At Helge Frandsen there was nobody technical to ask, so I learned what I needed and built it.", "Helge Frandsen, 2026"],
     ["Play on a team", "Many years of high-level basketball, and two years in Semler's People & Analytics team.", "Semler Gruppen, basketball"],
   ];
-  const chips = document.getElementById("chips"), proof = document.getElementById("proof"), sum = document.getElementById("fitsum");
-  const picked = new Set();
-  NEEDS.forEach(([need], i) => {
-    const b = document.createElement("button"); b.className = "chip"; b.textContent = need; b.setAttribute("aria-pressed", "false");
-    b.addEventListener("click", () => { picked.has(i) ? picked.delete(i) : picked.add(i); b.setAttribute("aria-pressed", picked.has(i)); draw(); });
-    chips.appendChild(b);
+  const chips = document.getElementById("chips"), sum = document.getElementById("fitsum"), all = [];
+  let moving = [];
+  NEEDS.forEach(([need, text, src, url], i) => {
+    const c = document.createElement("div"); c.className = "chip";
+    c.innerHTML = `<button type="button" aria-expanded="false" aria-controls="need${i}"></button><div class="more" id="need${i}" hidden><p></p><small></small></div>`;
+    c.querySelector("button").textContent = need; c.querySelector("p").textContent = text; c.querySelector("small").textContent = src;
+    if (url) { const a = document.createElement("a"); a.className = "txt"; a.href = url; a.textContent = url[0] === "#" ? "Read how" : "See the code"; if (url[0] !== "#") { a.target = "_blank"; a.rel = "noopener"; } c.querySelector("small").before(a); }
+    c.addEventListener("click", e => { if (!e.target.closest("a") && getSelection().isCollapsed) toggle(c); });      // the whole box closes it again, but links and selecting text still work
+    chips.appendChild(c); all.push(c);
   });
-  function draw() {
-    if (!picked.size) { proof.innerHTML = '<p class="empty">Select one or more of the above</p>'; sum.textContent = ""; return; }
-    proof.innerHTML = "";
-    [...picked].sort((a, b) => a - b).forEach(i => {
-      const [need, text, src, url] = NEEDS[i], c = document.createElement("div"); c.className = "pcard";
-      c.innerHTML = `<b></b><p></p><small></small>`;
-      c.querySelector("b").textContent = need; c.querySelector("p").textContent = text; c.querySelector("small").textContent = src;
-      if (url) { const a = document.createElement("a"); a.className = "txt"; a.href = url; a.textContent = url[0] === "#" ? "Read how" : "See the code"; if (url[0] !== "#") { a.target = "_blank"; a.rel = "noopener"; } c.querySelector("small").before(a); }
-      proof.appendChild(c);
+  function toggle(c) {
+    const was = all.map(x => x.getBoundingClientRect()), open = !c.classList.contains("on"), room = chips.clientWidth - c.offsetLeft - 1;
+    moving.forEach(m => m.cancel()); moving = [];
+    c.classList.toggle("on", open); c.querySelector(".more").hidden = !open; c.querySelector("button").setAttribute("aria-expanded", open);
+    c.style.width = open ? Math.min(340, room < 260 ? 340 : room) + "px" : "";       // grow where it stands if there is room, otherwise on the next line
+    count();
+    if (reduceMotion) return;
+    const box = chips.getBoundingClientRect(), how = { duration: 320, easing: "cubic-bezier(.22,1,.36,1)" };
+    all.forEach((x, i) => {                        // everything glides from where it was
+      const dx = was[i].left - box.left - x.offsetLeft, dy = was[i].top - box.top - x.offsetTop;
+      if (Math.abs(dx) > 1 || Math.abs(dy) > 1) moving.push(x.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: "none" }], how));
     });
-    sum.textContent = picked.size === NEEDS.length ? "All of them. Sounds like we should talk." : `${picked.size} of ${NEEDS.length} selected. Each one is backed by a job or a project.`;
+    const w = was[all.indexOf(c)];
+    if (open) moving.push(c.animate([{ transform: `scale(${w.width / c.offsetWidth},${w.height / c.offsetHeight})` }, { transform: "none" }], { ...how, pseudoElement: "::before" }));
   }
-  draw();
+  function count() {
+    const n = all.filter(c => c.classList.contains("on")).length;
+    sum.textContent = !n ? "Select one or more of the above" : n === all.length ? "All of them. Sounds like we should talk." : `${n} of ${all.length} selected. Each one is backed by a job or a project.`;
+  }
+  count();
 })();
 
 /* ================= Command palette ================= */
