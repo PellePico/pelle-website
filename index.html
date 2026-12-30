@@ -73,7 +73,7 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.05}
 /* The section buttons stay in reach: a bar at the top on computers, at the bottom (near the thumb) on phones. */
 nav{display:flex;justify-content:space-between;align-items:center;padding:var(--s2) 0;gap:var(--s2);position:sticky;top:0;z-index:15;pointer-events:none}
 nav>*{pointer-events:auto}
-nav .name{font-weight:500;letter-spacing:-.01em;text-decoration:none;transition:opacity .2s var(--ease)}
+nav .name{margin-left:calc(50% - 50vw + var(--s3));font-weight:500;letter-spacing:-.01em;text-decoration:none;transition:opacity .2s var(--ease)}
 nav.stuck .name{opacity:0;visibility:hidden}
 .navr{display:flex;align-items:center;gap:4px;padding:4px;position:relative}
 .navr::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px -12px rgba(14,17,22,.22);opacity:0;transition:opacity .25s var(--ease)}
@@ -978,7 +978,8 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
   }
 
   /* ---------- each frame ---------- */
-  let born = 0;
+  let born = 0, keep = 0, before = 0;
+  const quote = document.querySelector(".quote"), rec = quote.querySelector("details"), lede = document.querySelector(".lede"), ctas = document.querySelector(".ctas");
   const A = new Float32Array(7), Z = new Float32Array(7);
   function frame(ms) {
     if (!reduceMotion) requestAnimationFrame(frame);
@@ -1030,6 +1031,11 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
     if (!born) born = t;
     const apart = scenes === acts.story && !i, pour = apart ? clamp((t - born - 1.4) / .8) : 0, phone = W < 760, share = .01 + (phone ? .02 : .07) * clamp(mix * 4);
     const toys = scenes === acts.toys && mix < 1 && i < 5, RR = big ? 110 : toys ? 56 : 80 * scale, push = big ? 46 : toys ? 24 : 26 * scale;
+    // While the full recommendation is open, no dot may cross the text: they drift off into the space beside it. Phones have no such space, so there they fade.
+    keep = clamp(keep + (rec.open ? 1 : -1) * Math.min(.1, t - before) / .4); before = t;
+    const guard = smooth(keep), stacked = W <= 760, edge = guard && quote.getBoundingClientRect().right + (stacked ? 3 : 24), top = guard && stacked ? lede.getBoundingClientRect().top : -1e9, foot = guard && ctas.getBoundingClientRect().bottom + 16;
+    // No straight wall: the edge sways, every dot turns at its own distance (loose), and below the quote (bend) it curves away under the buttons (round).
+    const loose = guard && Math.max(0, Math.min(150, home.left - edge)), bend = guard && quote.getBoundingClientRect().bottom, round = foot + 240 - bend, pourX = W / 2 + (guard && !stacked ? Math.max(0, edge + loose + 50 - W / 2) * guard : 0);
     for (let k = 0, o = 0; k < N; k++, o += 7) {
       const u = clamp(mix * 3 - delay[k] * 2), e = apart ? u * (2 - u) : smooth(mix * 1.55 - delay[k] * .55);               // dots leave one by one, the portrait's at a steady rate
       if (e < 1) put(0, k, A);
@@ -1046,8 +1052,17 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
       const drip = pour * clamp((share - 1 + delay[k]) * 100 + .5) * clamp(1 - e * 2);      // the last dots to leave are the ones that drip
       if (drip && delay[k] > 1 - share) {
         const v = ((t - born) * .3 + ang[k] / TAU) % 1, sway = (phone ? smooth(v * 2.6) : smooth(v) ** 1.4) * drip, fall = (phone ? v ** 2.6 : v ** 1.8) * drip;
-        out[o] += ((phone ? W - 16 : W / 2) + Math.cos(ang[k] * 7) * (phone ? 9 : 60) - X) * sway; out[o + 1] += (H - 62 - Y) * fall;
+        out[o] += ((phone ? W - 16 : pourX) + Math.cos(ang[k] * 7) * (phone ? 9 : 60) - X) * sway; out[o + 1] += (H - 62 - Y) * fall;
         out[o + 2] = 1 + 1.4 * drip; out[o + 3] = COLORS[1][0]; out[o + 4] = COLORS[1][1]; out[o + 5] = COLORS[1][2]; out[o + 6] = drip * clamp(v * 8) * clamp((1 - v) * 12);
+      }
+      if (guard && out[o + 1] < foot + (stacked ? 80 : 240) && out[o + 1] > top - 24) {
+        const x = out[o], h = out[o + 1];
+        if (stacked) out[o + 6] *= 1 - guard * (1 - smooth((h - foot) / 80)) * clamp((edge + 6 - x) / 6) * clamp((h - top + 24) / 16);
+        else {
+          const own = delay[k] * 97.3 % 1, u = Math.max(0, (h - bend) / round);
+          const e = (edge + loose * (.75 * own + .125 * (1 + Math.sin((h + y) * .011 + t * .5)))) * (1 - u * u);
+          if (x < e) out[o] = x + (e - x) * (W / e) * guard;
+        }
       }
     }
     paint();
