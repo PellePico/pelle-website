@@ -65,14 +65,33 @@ h2{font-size:clamp(30px,4vw,44px);line-height:1.05}
 .sub{color:var(--muted);max-width:84ch;margin-top:var(--s1)}
 
 /* ---------- nav ---------- */
-nav{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) 0;gap:var(--s2);flex-wrap:wrap}
-nav .name{font-weight:500;letter-spacing:-.01em;text-decoration:none}
-.navr{display:flex;align-items:center;gap:var(--s3)}
-nav ul{display:flex;gap:var(--s3);list-style:none;font-size:14px}
-nav ul a{text-decoration:none;color:var(--muted);transition:color .2s}
-nav ul a:hover{color:var(--ink)}
+/* The section buttons stay in reach: a bar at the top on computers, at the bottom (near the thumb) on phones. */
+nav{display:flex;justify-content:space-between;align-items:center;padding:var(--s2) 0;gap:var(--s2);position:sticky;top:0;z-index:15;pointer-events:none}
+nav>*{pointer-events:auto}
+nav .name{font-weight:500;letter-spacing:-.01em;text-decoration:none;transition:opacity .2s var(--ease)}
+nav.stuck .name{opacity:0;visibility:hidden}
+.navr{display:flex;align-items:center;gap:4px;padding:4px;position:relative}
+.navr::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px -12px rgba(14,17,22,.22);opacity:0;transition:opacity .25s var(--ease)}
+nav.stuck .navr::before{opacity:1}
+nav ul{display:flex;gap:4px;list-style:none;font-size:14px}
+nav ul a{display:block;padding:8px 14px;border-radius:20px;line-height:20px;white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--chip);transition:color .2s var(--ease),background-color .2s var(--ease),transform .16s var(--ease)}
+nav ul a:hover{background:var(--chip-hover)}
+nav ul a:active{transform:scale(.96)}
+nav ul a[aria-current=true]{background:var(--ink);color:var(--bg)}
+nav ul a:focus-visible{border-radius:20px}
 :root{--tabs-dur:250ms;--tabs-ease:cubic-bezier(0.22,1,0.36,1)}
-@media (max-width:860px){nav ul{display:none}}
+@media (max-width:860px){
+  nav{position:static}
+  nav.stuck .name{opacity:1;visibility:visible}
+  .navr::before{display:none}
+  nav ul{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));z-index:15;padding:4px;gap:2px;font-size:13px;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:0 8px 24px -12px rgba(14,17,22,.3);
+    opacity:0;visibility:hidden;transform:translate(-50%,16px);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+  nav.stuck ul{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+  nav ul a{padding:10px;background:none}
+  nav ul .long{display:none}
+}
+@media (max-width:380px){nav ul a{padding:10px 8px}}
+@media (min-width:861px){nav .kbd{padding:8px 12px;border-radius:20px;line-height:20px;border-color:transparent;background:none}}
 
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s5);align-items:center;padding:var(--s5) 0}
@@ -105,7 +124,6 @@ h1{font-size:clamp(56px,8vw,112px);line-height:.92;margin:var(--s2) 0 var(--s4)}
 .quote details[open] summary{margin-bottom:var(--s2)}
 .quote details p{font-size:15px;color:var(--muted);margin-bottom:var(--s2);max-width:62ch}
 #dots{width:100%;aspect-ratio:570/720;display:block;touch-action:pan-y}
-.portrait figcaption{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
 
 @media (max-width:760px){
   .hero{grid-template-columns:1fr;gap:var(--s3);padding-top:var(--s3)}
@@ -115,7 +133,6 @@ h1{font-size:clamp(56px,8vw,112px);line-height:.92;margin:var(--s2) 0 var(--s4)}
   .hero h1{margin-bottom:var(--s3)}
   .hero .portrait{width:150px;justify-self:start;order:1;margin-bottom:var(--s3)}
   .hero .lede,.hero .quote,.hero .ctas{order:2}
-  .portrait figcaption{white-space:nowrap;text-align:left}
 }
 
 /* ---------- the dots and the story they play while scrolling ---------- */
@@ -170,7 +187,7 @@ section{padding:var(--s6) 0 0;position:relative}
 }
 
 /* experience */
-.job{display:grid;grid-template-columns:280px 1fr;gap:var(--s5);padding:var(--s4) 0;border-top:1px solid var(--line);scroll-margin-top:24px}
+.job{display:grid;grid-template-columns:280px 1fr;gap:var(--s5);padding:var(--s4) 0;border-top:1px solid var(--line);scroll-margin-top:72px}
 .job:last-child{border-bottom:1px solid var(--line)}
 .job.flash{animation:flash 1.2s var(--ease)}
 @keyframes flash{0%{background:var(--chip)}100%{background:transparent}}
@@ -279,7 +296,7 @@ section{padding:var(--s6) 0 0;position:relative}
 }
 @media (max-width:520px){.item{grid-template-columns:1fr;gap:2px}.skills{grid-template-columns:1fr}}
 /* ---------- type roles: Schibsted Grotesk for structure and controls, Source Serif for reading ---------- */
-h3,nav,.status,.btn,.cvlink,.skip,.portrait figcaption,.quote figcaption,.quote summary,.axis,.grow,.glegend,.job .org,.job .meta,.tags,.skills,.edu,.item .k,.item .v,
+h3,nav,.status,.btn,.cvlink,.skip,.quote figcaption,.quote summary,.axis,.grow,.glegend,.job .org,.job .meta,.tags,.skills,.edu,.item .k,.item .v,
 .proj .kind,.plinks,.chips,.pcard b,.pcard a,.fitsum,.game .next,.gfoot,.msg,.trailers,#palette,.t-toast,footer{font-family:var(--ui)}
 
 /* ---------- command palette ---------- */
@@ -381,11 +398,6 @@ p,li,blockquote{text-wrap:pretty}
 .skip{position:absolute;left:16px;top:-60px;z-index:70;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:8px;text-decoration:none;font-size:14px;transition:transform .2s var(--ease)}
 .skip:focus{transform:translateY(76px)}
 
-/* nav: underline moves to the section you're reading */
-nav ul{position:relative}
-nav ul a[aria-current=true]{color:var(--ink)}
-.navline{position:absolute;left:0;bottom:-8px;height:2px;width:0;background:var(--ink);border-radius:2px;opacity:0;pointer-events:none;
-  transition:transform var(--tabs-dur) var(--tabs-ease),opacity .2s var(--ease)}
 
 /* "Download CV" as a quiet text link: transitions.dev "learn-more-hover" recipe */
 :root{--learn-shift:2px;--learn-spread:8deg;--learn-in:160ms;--learn-out:160ms;--learn-ease:var(--ease)}
@@ -426,9 +438,8 @@ nav ul a[aria-current=true]{color:var(--ink)}
         <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#outside">Outside work</a></li>
+        <li><a href="#outside">Outside<span class="long"> work</span></a></li>
         <li><a href="#contact">Contact</a></li>
-        <li class="navline" aria-hidden="true"></li>
       </ul>
       <button class="kbd" id="kopen" aria-label="Open command menu">⌘K</button>
     </div>
@@ -459,7 +470,6 @@ nav ul a[aria-current=true]{color:var(--ink)}
     </div>
     <figure class="portrait">
       <div id="dots" aria-label="Portrait of Pelle drawn with dots" role="img"></div>
-      <figcaption id="dotcap">Portrait drawn in dots</figcaption>
     </figure>
   </header>
 
@@ -771,7 +781,6 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
     }
     const face = { spot }, hello = { spot: bye };
     acts = { story: [face, makeCloud(), makeBars(), makeMatch(), makeHello()], toys: [null, makeTV(), makeInk(), makeGi(), makeBike(), makeGlobe(), hello], end: [null, hello] };   // null: not on the page yet
-    document.getElementById("dotcap").textContent = `${N.toLocaleString("en")} dots, ${matchMedia("(hover: hover)").matches ? "hover" : "touch"} to scatter them`;
     resize(); addEventListener("resize", resize); requestAnimationFrame(frame);
   };
 
@@ -1397,13 +1406,10 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
 
 /* ================= Nav: current section ================= */
 (() => {
-  const links = [...document.querySelectorAll("nav ul a")], line = document.querySelector(".navline");
-  const place = a => {
-    links.forEach(l => l.setAttribute("aria-current", l === a));
-    if (!a) { line.style.opacity = 0; return; }
-    line.style.opacity = 1; line.style.width = "1px"; line.style.transformOrigin = "left";
-    line.style.transform = `translateX(${a.parentElement.offsetLeft}px) scaleX(${a.offsetWidth})`;
-  };
+  const nav = document.querySelector("nav"), links = [...nav.querySelectorAll("ul a")];
+  const stick = () => nav.classList.toggle("stuck", scrollY > 40);
+  stick(); addEventListener("scroll", stick, { passive: true });
+  const place = a => links.forEach(l => l.setAttribute("aria-current", l === a));
   const byId = Object.fromEntries(links.map(a => [a.getAttribute("href").slice(1), a]));
   const seen = new Map(["projects", "fit", "experience", "skills", "outside", "contact"].map(id => [id, false]));
   const io = new IntersectionObserver(es => {
@@ -1412,7 +1418,6 @@ document.addEventListener("pointerleave", () => { pointer.x = pointer.y = -1e4; 
     place(byId[cur]);
   }, { rootMargin: "-40% 0px -55% 0px" });
   seen.forEach((_, id) => io.observe(document.getElementById(id)));
-  addEventListener("resize", () => place(links.find(l => l.getAttribute("aria-current") === "true")));
 })();
 </script>
 </body>
